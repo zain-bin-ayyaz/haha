@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext.jsx';
 import { homeFor } from '../App.jsx';
@@ -80,9 +80,7 @@ export default function Login() {
         >
           {busy ? 'Logging in...' : 'Log in'}
         </motion.button>
-        <p className="muted small center">
-          New student? <Link to="/register">Create an account</Link>
-        </p>
+        <p className="muted small center">Accounts are created by the admin. Contact your coordinator if you need access.</p>
 
         <div className="demo">
           <div className="muted small">Demo accounts (password: password123)</div>

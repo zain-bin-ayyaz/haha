@@ -1,4 +1,5 @@
-// /api/auth  -> login, register (students), current user
+// /api/auth  -> login, current user
+// Accounts are created by the admin only; there is no public sign-up.
 const router = require('express').Router();
 const bcrypt = require('bcryptjs');
 const { query } = require('../db');
@@ -19,24 +20,6 @@ router.post('/login', wrap(async (req, res) => {
   if (!user.is_active) return res.status(403).json({ error: 'Your account is disabled. Contact the admin.' });
 
   res.json({ token: signToken(user), user: publicUser(user) });
-}));
-
-// Students can create their own account
-router.post('/register', wrap(async (req, res) => {
-  const { name, email, password, roll_no } = req.body || {};
-  if (!name || !email || !password) return res.status(400).json({ error: 'Name, email and password are required' });
-  if (password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters' });
-
-  const exists = await query('SELECT 1 FROM users WHERE LOWER(email) = LOWER($1)', [email.trim()]);
-  if (exists.rows.length) return res.status(409).json({ error: 'This email is already registered' });
-
-  const hash = await bcrypt.hash(password, 10);
-  const { rows } = await query(
-    `INSERT INTO users (name, email, password_hash, role, roll_no)
-     VALUES ($1, $2, $3, 'student', $4) RETURNING *`,
-    [name.trim(), email.trim().toLowerCase(), hash, roll_no || null]
-  );
-  res.status(201).json({ token: signToken(rows[0]), user: publicUser(rows[0]) });
 }));
 
 router.get('/me', requireAuth, wrap(async (req, res) => {

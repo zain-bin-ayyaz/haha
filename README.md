@@ -108,7 +108,7 @@ fyp-connect/
         ├── context/AuthContext.jsx
         ├── components/        # shared UI (badges, cards, layout)
         └── pages/
-            ├── Login.jsx, Register.jsx
+            ├── Login.jsx
             ├── student/       # Zahoor Ahmed
             ├── supervisor/    # M Salman
             ├── coordinator/   # M Salman
@@ -120,7 +120,6 @@ fyp-connect/
 | Method | URL | Who | Purpose |
 |---|---|---|---|
 | POST | `/api/auth/login` | everyone | Log in, get a token |
-| POST | `/api/auth/register` | new students | Create a student account |
 | GET | `/api/auth/me` | logged in | Current user |
 | GET | `/api/supervisors` | logged in | Supervisors, research areas, free slots |
 | GET | `/api/student/group` | student | My group, choices and history |

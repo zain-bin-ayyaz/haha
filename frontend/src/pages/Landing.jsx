@@ -37,14 +37,9 @@ export default function Landing() {
               Go to dashboard
             </Link>
           ) : (
-            <>
-              <Link className="btn btn-ghost" to="/login">
-                Log in
-              </Link>
-              <Link className="btn btn-primary" to="/register">
-                Get started
-              </Link>
-            </>
+            <Link className="btn btn-primary" to="/login">
+              Log in
+            </Link>
           )}
         </div>
       </nav>
@@ -62,14 +57,9 @@ export default function Landing() {
             someone says no. No chasing people in corridors.
           </motion.p>
           <motion.div className="land-cta-row" variants={listItem}>
-            <Link className="btn btn-primary" to={user ? homeFor(user.role) : '/register'}>
-              {user ? 'Go to your dashboard' : 'Get started free'}
+            <Link className="btn btn-primary" to={user ? homeFor(user.role) : '/login'}>
+              {user ? 'Go to your dashboard' : 'Log in'}
             </Link>
-            {!user && (
-              <Link className="btn btn-light" to="/login">
-                I already have an account
-              </Link>
-            )}
           </motion.div>
         </motion.div>
 
@@ -141,9 +131,9 @@ export default function Landing() {
 
       <section className="land-cta-section">
         <h2 className="land-h2">Ready to get matched?</h2>
-        <p className="muted">Create your group in minutes, no spreadsheets required.</p>
-        <Link className="btn btn-primary" to={user ? homeFor(user.role) : '/register'}>
-          {user ? 'Go to your dashboard' : 'Get started free'}
+        <p className="muted">Log in with the account your admin set up for you.</p>
+        <Link className="btn btn-primary" to={user ? homeFor(user.role) : '/login'}>
+          {user ? 'Go to your dashboard' : 'Log in'}
         </Link>
       </section>
 

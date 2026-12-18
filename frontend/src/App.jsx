@@ -3,7 +3,6 @@ import { useAuth } from './context/AuthContext.jsx';
 import Layout from './components/Layout.jsx';
 import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
-import Register from './pages/Register.jsx';
 import StudentDashboard from './pages/student/StudentDashboard.jsx';
 import SupervisorDashboard from './pages/supervisor/SupervisorDashboard.jsx';
 import CoordinatorDashboard from './pages/coordinator/CoordinatorDashboard.jsx';
@@ -27,7 +26,6 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
       <Route path="/student" element={<Protected role="student"><StudentDashboard /></Protected>} />
       <Route path="/supervisor" element={<Protected role="supervisor"><SupervisorDashboard /></Protected>} />
       <Route path="/coordinator" element={<Protected role="coordinator"><CoordinatorDashboard /></Protected>} />
